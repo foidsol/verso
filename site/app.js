@@ -112,7 +112,8 @@ async function take(f){if(!f||!/^image\/(png|jpeg|webp)$/.test(f.type)){$('er').
 $('fi').onchange=e=>take(e.target.files[0]);const U=$('up');U.ondragover=e=>{e.preventDefault();U.classList.add('on')};U.ondragleave=()=>U.classList.remove('on');U.ondrop=e=>{e.preventDefault();U.classList.remove('on');take(e.dataTransfer.files[0])};
 
 /* ---- the site's own coin and X account */
-let CA='';const caText=t=>$('ca').firstChild.textContent=t||(CA?'CA: '+CA.slice(0,4)+'…'+CA.slice(-4):'CA: coming soon');function top1(ca,x){if(ca){CA=ca;caText();$('ca').title='Copy '+ca}if(x)for(const e of document.querySelectorAll('[data-x]')){e.href=x;e.hidden=false}}$('ca').onclick=async()=>{if(!CA){caText('Not out yet');setTimeout(()=>caText(),1400);return}try{await navigator.clipboard.writeText(CA);caText('Copied')}catch{caText(CA)}setTimeout(()=>caText(),1400)};
+let CA='';const caText=t=>$('ca').firstChild.textContent=t||(CA?'CA: '+CA.slice(0,4)+'…'+CA.slice(-4):'CA: coming soon');function top1(ca,x){if(ca){CA=ca;caText();$('ca').title='Copy '+ca}if(x)for(const e of document.querySelectorAll('[data-x]')){e.href=x;e.hidden=false;e.removeAttribute('role');e.removeAttribute('tabindex')}}{const e=$('xl');let w;e.onclick=()=>{if(e.href)return;$('xs').textContent='Our X is coming soon';$('xs').classList.add('on');clearTimeout(w);w=setTimeout(()=>$('xs').classList.remove('on'),1600)};e.onkeydown=k=>{if(!e.href&&(k.key=='Enter'||k.key==' ')){k.preventDefault();e.click()}}}
+$('ca').onclick=async()=>{if(!CA){caText('Not out yet');setTimeout(()=>caText(),1400);return}try{await navigator.clipboard.writeText(CA);caText('Copied')}catch{caText(CA)}setTimeout(()=>caText(),1400)};
 
 /* ---- pages */
 let LN=null;try{if(!calm&&matchMedia('(pointer:fine)').matches)LN=new Lenis({lerp:.085,wheelMultiplier:1})}catch{}const go=y=>LN?LN.scrollTo(y,{immediate:true,force:true}):scrollTo(0,y);
