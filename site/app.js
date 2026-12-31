@@ -136,7 +136,10 @@ const SKY=[...$('sky').children];SKY.forEach((b,k)=>{const c=document.createElem
  for(let i=0,n=k?46:80;i<n;i++){const z=k?.55+r()*.75:.35+r()*.45,X=4+r()*(s-8),Y=4+r()*(s-8),A=(k?.22:.14)+r()*(k?.45:.30);x.fillStyle=`rgba(${P[r()*6|0]},${A})`;x.beginPath();x.arc(X,Y,z,0,7);x.fill()}
  c.toBlob(o=>{b.firstChild.style.backgroundImage=`url(${URL.createObjectURL(o)})`})});
 let skyY=-1;function sky(){if(scrollY==skyY||calm)return;skyY=scrollY;SKY.forEach((b,k)=>b.style.transform=`translateY(${-(skyY*(k?.16:.07)%900)}px)`)}
-function frame(n){const raw=n-pv,dt=Math.min(.05,raw/1e3);pv=n;LN?.raf(n);if(!document.hidden){if(!calm)T+=dt;sky();$('tb').classList.toggle('on',scrollY>30&&(view!='home'||scrollY>innerHeight*.7));if(view=='home'){spot();if(seen('plan'))weave(dt);if(seen('steps'))day(dt)}shine(dt,raw);
+/* the logo is one soft loop of 48 drawings, melted into each other so it moves smoothly. It starts once the page has settled, and stays still for anyone who asked for less motion */
+let LOOP=null;if(!calm)setTimeout(()=>{const i=new Image();i.onload=()=>{const m=document.querySelector('.lg .lm'),c=document.createElement('canvas');c.className='lm';c.width=c.height=144;LOOP=[c.getContext('2d'),i];turn();m.replaceWith(c)};i.src='/*LOOP*/'},600);let lgT=0;
+function turn(dt=0){if(!LOOP)return;lgT=(lgT+dt*5.4)%48;const[x,i]=LOOP,a=lgT|0,f=lgT-a,p=(k,o)=>{x.globalAlpha=o;x.drawImage(i,k%8*144,(k/8|0)*144,144,144,0,0,144,144)};x.globalCompositeOperation='copy';p(a,1-f);x.globalCompositeOperation='lighter';p((a+1)%48,f)}
+function frame(n){const raw=n-pv,dt=Math.min(.05,raw/1e3);pv=n;LN?.raf(n);if(!document.hidden){if(!calm)T+=dt;sky();turn(dt);$('tb').classList.toggle('on',scrollY>30&&(view!='home'||scrollY>innerHeight*.7));if(view=='home'){spot();if(seen('plan'))weave(dt);if(seen('steps'))day(dt)}shine(dt,raw);
  if(view=='launch'&&img!=mImg){mImg=img;$('mi').src=img;$('mi').hidden=false}
  }requestAnimationFrame(frame)}
 let pv=0;rules();sim();form();list();feed();route();requestAnimationFrame(n=>{pv=n;frame(n)});
