@@ -8,6 +8,6 @@
   "keep_vars": true,
   // MIN_BUY is the smallest first buy a launch can have, in SOL. It covers more than the cost of running the chain.
   // CHAIN_FUND lets launchers write rules for their coin's trading fees. "off" removes that choice for new coins.
-  "vars": { "MIN_BUY": "0.01", "CHAIN_FUND": "on" },
+  "vars": { "MIN_BUY": "0.01", "CHAIN_FUND": "on", "X_LINK": "https://x.com/versopadlol" },
   "observability": { "enabled": true }
 }
